@@ -1,28 +1,108 @@
 <template>
   <section id="registration-form" class="registration-section">
+
+    <!-- Premium background layers -->
+    <div class="reg-bg-base"></div>
+    <div class="reg-bg-glows" aria-hidden="true">
+      <div class="reg-glow glow-1"></div>
+      <div class="reg-glow glow-2"></div>
+      <div class="reg-glow glow-3"></div>
+    </div>
+    <div class="reg-bg-grid" aria-hidden="true"></div>
+    <div class="reg-bg-decorations" aria-hidden="true">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        width="100%"
+        height="100%"
+      >
+        <!-- Union Jack Geometric pattern lines -->
+        <g opacity="0.05" stroke="#0F4C81" stroke-width="1.5" fill="none">
+          <line x1="0" y1="0" x2="1440" y2="900" stroke-dasharray="10 10" />
+          <line x1="1440" y1="0" x2="0" y2="900" stroke-dasharray="10 10" />
+          <line x1="720" y1="0" x2="720" y2="900" stroke-dasharray="5 5" />
+          <line x1="0" y1="450" x2="1440" y2="450" stroke-dasharray="5 5" />
+        </g>
+
+        <!-- Big Ben Silhouette (Subtle, opacity 5%-10%) -->
+        <g opacity="0.06" fill="#0F4C81">
+          <path d="M1200,380 h22 v10 h-22 z M1195,390 h32 v210 h-32 z M1198,330 l13,-45 l13,45 z M1190,390 h42 v10 h-42 z M1194,330 h34 v45 h-34 z M1198,590 h26 v290 h-26 z" />
+          <circle cx="1211" cy="352" r="9" fill="none" stroke="#FFD54F" stroke-width="1.5" />
+        </g>
+
+        <!-- Tower Bridge Silhouette (Subtle, bottom center/left, opacity 5%-10%) -->
+        <g opacity="0.05" fill="#0F4C81">
+          <!-- Left tower -->
+          <path d="M220,680 h26 v120 h-26 z M210,800 h46 v100 h-46 z M225,640 l8,-25 l8,25 z" />
+          <!-- Right tower -->
+          <path d="M120,680 h26 v120 h-26 z M110,800 h46 v100 h-46 z M125,640 l8,-25 l8,25 z" />
+          <!-- Suspension bridge lines -->
+          <path d="M110,820 Q170,850 230,820" fill="none" stroke="#0F4C81" stroke-width="3" />
+          <path d="M133,680 Q170,760 207,760" fill="none" stroke="#0F4C81" stroke-width="2" />
+        </g>
+
+        <!-- ABC Letters, speech bubbles, books, cap, globe (subtle, opacity 5%-10%) -->
+        <!-- Floating letters -->
+        <text x="960" y="220" font-family="'Tajawal', sans-serif" font-weight="900" font-size="44" fill="#0F4C81" opacity="0.07" style="animation: float-slow 10s ease-in-out infinite;">A</text>
+        <text x="280" y="420" font-family="'Tajawal', sans-serif" font-weight="900" font-size="52" fill="#1E88E5" opacity="0.06" style="animation: float-slow 12s ease-in-out 2s infinite;">B</text>
+        <text x="820" y="720" font-family="'Tajawal', sans-serif" font-weight="900" font-size="48" fill="#FFD54F" opacity="0.08" style="animation: float-slow 14s ease-in-out 4s infinite;">C</text>
+
+        <!-- Speech bubble -->
+        <g opacity="0.07" transform="translate(180, 120) scale(0.7)" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round">
+          <path d="M20,20 h100 a10,10 0 0 1 10,10 v50 a10,10 0 0 1 -10,10 h-30 l-20,20 l-10,-20 h-50 a10,10 0 0 1 -10,-10 v-50 a10,10 0 0 1 10,-10 z" fill="#ffffff" />
+          <line x1="45" y1="45" x2="95" y2="45" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
+          <line x1="45" y1="60" x2="115" y2="60" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- Book icon -->
+        <g opacity="0.06" transform="translate(1080, 520) scale(0.8)" fill="none" stroke="#0F4C81" stroke-width="2">
+          <path d="M10,30 Q45,10 80,30 L80,95 Q45,75 10,95 Z" fill="#ffffff" />
+          <path d="M80,30 Q115,10 150,30 L150,95 Q115,75 80,95 Z" fill="#ffffff" />
+          <line x1="80" y1="30" x2="80" y2="95" />
+        </g>
+
+        <!-- Graduation cap -->
+        <g opacity="0.07" transform="translate(850, 80) scale(0.9)" fill="none" stroke="#0F4C81" stroke-width="2">
+          <polygon points="100,30 160,50 100,70 40,50" fill="#ffffff" />
+          <path d="M60,60 v25 c0,15 80,15 80,0 v-25" fill="#ffffff" />
+          <path d="M100,50 L145,68 v20" />
+        </g>
+
+        <!-- Globe -->
+        <g opacity="0.06" transform="translate(150, 220) scale(0.75)" fill="none" stroke="#0F4C81" stroke-width="2">
+          <circle cx="50" cy="50" r="35" fill="#ffffff" />
+          <path d="M20,50 Q50,70 80,50" />
+          <path d="M20,50 Q50,30 80,50" />
+          <path d="M50,15 Q30,50 50,85" />
+          <path d="M50,15 Q70,50 50,85" />
+        </g>
+      </svg>
+    </div>
+
     <div class="form-container">
       <div class="section-header">
         <span class="section-icon">📋</span>
-        <h2 class="section-title">نموذج التسجيل في المبادرة</h2>
-        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مقعدك في حافلات النقل المجاني</p>
+        <h2 class="section-title">نموذج حجز الدرس</h2>
+        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مكانك في دروس اللغة الإنجليزية مع مستر محمد العوضي العشري</p>
       </div>
 
       <!-- Main Form / Status Card -->
       <div class="form-card">
-        
+
         <!-- Already Registered State -->
         <div v-if="isAlreadyRegistered && !showFormAnyway" class="status-card registered-card">
           <div class="status-icon">🎉</div>
-          <h3>أنت مسجل بالفعل في المبادرة</h3>
+          <h3>لديك حجز بالفعل</h3>
           <p class="registered-student">
-            مرحباً بك يا <strong>{{ registeredName }}</strong>، تم حفظ بيانات تسجيلك بنجاح.
+            مرحباً بك يا <strong>{{ registeredName }}</strong>، تم حفظ بيانات حجزك بنجاح.
           </p>
           <div class="registered-details">
             <span class="status-badge">✅ تم التأكيد</span>
-            <p class="details-note">سنقوم بالتواصل معك لتحديد موعد ومكان التجمع قبل بدء الامتحانات.</p>
+            <p class="details-note">سنقوم بالتواصل معك لتحديد موعد الدرس.</p>
           </div>
           <button @click="showFormAnyway = true" class="btn-secondary">
-            تسجيل طالب آخر 👤
+            حجز طالب آخر 👤
           </button>
         </div>
 
@@ -31,15 +111,16 @@
           <div class="status-icon-circle success-bg">
             <span class="status-symbol">✓</span>
           </div>
-          <h3>تم تسجيلك بنجاح!</h3>
-          <p>شكراً لك <strong>{{ name }}</strong>. تم تسجيل بياناتك بنجاح وسنتواصل معك قريباً.</p>
+          <h3>تم حجزك بنجاح!</h3>
+          <p>شكراً لك <strong>{{ name }}</strong>. تم حجز مكانك في درس اللغة الإنجليزية بنجاح وسنتواصل معك قريباً لتأكيد الموعد.</p>
           <div class="summary-details">
             <p><strong>الاسم:</strong> {{ name }}</p>
-            <p><strong>القرية:</strong> {{ villageName(village) }}</p>
+            <p><strong>البلد:</strong> {{ villageName(village) }}</p>
+            <p><strong>المرحلة الدراسية:</strong> {{ grade }}</p>
             <p><strong>الهاتف:</strong> {{ phone }}</p>
           </div>
           <button @click="resetForm" class="btn-primary-reset">
-            تسجيل طالب آخر
+            حجز طالب آخر
           </button>
         </div>
 
@@ -49,7 +130,7 @@
           <div v-if="showError" class="alert-box error-alert">
             <span class="alert-icon">⚠️</span>
             <div class="alert-content">
-              <strong>حدث خطأ أثناء التسجيل:</strong>
+              <strong>حدث خطأ أثناء الحجز:</strong>
               <p>يرجى التحقق من اتصالك بالإنترنت وإعادة المحاولة. إذا استمرت المشكلة، يرجى المحاولة لاحقاً.</p>
             </div>
           </div>
@@ -70,12 +151,12 @@
             </label>
             <div class="input-wrapper">
               <span class="input-icon">👤</span>
-              <input 
+              <input
                 id="name"
-                type="text" 
-                v-model.trim="name" 
+                type="text"
+                v-model.trim="name"
                 class="form-input"
-                placeholder="اكتب اسمك الرباعي هنا" 
+                placeholder="اكتب اسمك الرباعي هنا"
                 required
                 :disabled="isLoading"
               />
@@ -90,12 +171,12 @@
             </label>
             <div class="input-wrapper">
               <span class="input-icon">📱</span>
-              <input 
+              <input
                 id="phone"
-                type="tel" 
-                v-model.trim="phone" 
+                type="tel"
+                v-model.trim="phone"
                 class="form-input"
-                placeholder="01xxxxxxxxx" 
+                placeholder="01xxxxxxxxx"
                 required
                 pattern="01[0-9]{9}"
                 maxlength="11"
@@ -108,14 +189,14 @@
           <!-- Input Group: Village -->
           <div class="form-group">
             <label for="village" class="form-label">
-              <span>القرية / المنطقة</span>
+              <span>البلد</span>
               <span class="required">*</span>
             </label>
             <div class="input-wrapper">
               <span class="input-icon">📍</span>
-              <select 
+              <select
                 id="village"
-                v-model="village" 
+                v-model="village"
                 class="form-select"
                 required
                 :disabled="isLoading"
@@ -130,18 +211,59 @@
                 <option value="جلموه">جلموه</option>
                 <option value="ميت فضالة">ميت فضالة</option>
                 <option value="شنشاوالغراقة">شنشاوالغراقة</option>
+                <option value="أخرى">أخرى (بلد أخرى)</option>
+              </select>
+            </div>
+
+            <!-- Custom village input: shown only when أخرى is selected -->
+            <div v-if="village === 'أخرى'" class="input-wrapper" style="margin-top: 12px;">
+              <span class="input-icon">✏️</span>
+              <input
+                id="customVillage"
+                type="text"
+                v-model.trim="customVillage"
+                class="form-input"
+                placeholder="اكتب اسم بلدك"
+                required
+                :disabled="isLoading"
+              />
+            </div>
+          </div>
+
+          <!-- Input Group: Grade / Stage -->
+          <div class="form-group">
+            <label for="grade" class="form-label">
+              <span>المرحلة الدراسية</span>
+              <span class="required">*</span>
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon">🎓</span>
+              <select
+                id="grade"
+                v-model="grade"
+                class="form-select"
+                required
+                :disabled="isLoading"
+              >
+                <option value="" disabled selected>اختر المرحلة الدراسية</option>
+                <option value="أولى ثانوي">أولى ثانوي</option>
+                <option value="تانية ثانوي عام">تانية ثانوي عام</option>
+                <option value="تانية ثانوي بكالوريا">تانية ثانوي بكالوريا</option>
+                <option value="تانية ثانوي أزهر">تانية ثانوي أزهر</option>
+                <option value="تالتة ثانوي عام">تالتة ثانوي عام</option>
+                <option value="تالتة ثانوي أزهر">تالتة ثانوي أزهر</option>
               </select>
             </div>
           </div>
 
           <!-- Submit Button -->
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             class="submit-btn"
             :disabled="isLoading"
           >
             <span v-if="isLoading" class="spinner"></span>
-            <span v-else>إرسال طلب التسجيل 📤</span>
+            <span v-else>إرسال طلب الحجز 📤</span>
           </button>
         </form>
 
@@ -167,16 +289,34 @@
       </a>
     </div>
 
+    <!-- Premium Scrolling Footer Strip -->
+    <a href="https://mohamedasal-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="marquee-strip">
+      <div class="marquee-content">
+        <div class="marquee-track">
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+        </div>
+        <div class="marquee-track">
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+          <span class="marquee-item">© All Rights Reserved - Engineer Mohamed Ibrahim | Visit Portfolio | 01551866195</span>
+        </div>
+      </div>
+    </a>
+
   </section>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyT6D214e2G5P4y6T-s8vQNvnTnTBHSOE3vOBEwgXoRZ6IpJNK_ucRX6zNhlWo-5-JZGw/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG5yDAQfJqQFk57lAnhqFnwelUDfZv9F-4iM8U_w6u2qM3CgpQ-oFQ0sMdBUdcB9dKNw/exec'
 const name = ref('')
 const phone = ref('')
 const village = ref('')
+const customVillage = ref('')
+const grade = ref('')
 
 const isLoading = ref(false)
 const showSuccess = ref(false)
@@ -192,14 +332,15 @@ onMounted(() => {
 })
 
 const checkRegistrationStatus = () => {
-  const registered = localStorage.getItem('mamoun_registered')
+  const registered = localStorage.getItem('english_lesson_booked')
   if (registered === 'true') {
     isAlreadyRegistered.value = true
-    registeredName.value = localStorage.getItem('mamoun_name') || ''
+    registeredName.value = localStorage.getItem('english_lesson_name') || ''
   }
 }
 
 const villageName = (val) => {
+  if (val === 'أخرى') return customVillage.value || 'غير محدد'
   return val || 'غير محدد'
 }
 
@@ -212,8 +353,16 @@ const submitForm = async () => {
   validationError.value = ''
   showError.value = false
 
-  if (!name.value || !phone.value || !village.value) {
+  // Resolve actual village value before sending
+  const resolvedVillage = village.value === 'أخرى' ? customVillage.value : village.value
+
+  if (!name.value || !phone.value || !village.value || !grade.value) {
     validationError.value = 'الرجاء تعبئة جميع الحقول المطلوبة.'
+    return
+  }
+
+  if (village.value === 'أخرى' && !customVillage.value) {
+    validationError.value = 'الرجاء كتابة اسم بلدك.'
     return
   }
 
@@ -234,13 +383,14 @@ const submitForm = async () => {
       body: JSON.stringify({
         name: name.value,
         phone: phone.value,
-        village: village.value
+        village: resolvedVillage,
+        grade: grade.value
       })
     })
 
-    localStorage.setItem('mamoun_registered', 'true')
-    localStorage.setItem('mamoun_name', name.value)
-    
+    localStorage.setItem('english_lesson_booked', 'true')
+    localStorage.setItem('english_lesson_name', name.value)
+
     showSuccess.value = true
     isAlreadyRegistered.value = true
     registeredName.value = name.value
@@ -256,6 +406,8 @@ const resetForm = () => {
   name.value = ''
   phone.value = ''
   village.value = ''
+  customVillage.value = ''
+  grade.value = ''
   showSuccess.value = false
   showFormAnyway.value = true
 }
@@ -264,15 +416,102 @@ const resetForm = () => {
 <style scoped>
 /* section التسجيل */
 .registration-section {
-  background: var(--cream);
+  position: relative;
   width: 100%;
   padding: 80px 20px;
   direction: rtl;
+  overflow: hidden;
+}
+
+/* Background base: matching the Hero base radial gradient */
+.reg-bg-base {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 1) 0%, rgba(240, 247, 255, 0.95) 40%, rgba(224, 242, 254, 0.85) 80%, rgba(243, 244, 246, 0.95) 100%);
+  z-index: 1;
+}
+
+/* Glowing background orbs */
+.reg-bg-glows {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.14;
+  animation: blob-bounce 25s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+  width: 500px;
+  height: 500px;
+  background: #64B5F6;
+  bottom: -10%;
+  left: 5%;
+}
+
+.glow-2 {
+  width: 600px;
+  height: 600px;
+  background: #0F4C81;
+  top: -15%;
+  right: 5%;
+  animation-delay: 5s;
+}
+
+.glow-3 {
+  width: 400px;
+  height: 400px;
+  background: #FFD54F;
+  top: 40%;
+  left: 40%;
+  animation-delay: 10s;
+}
+
+@keyframes blob-bounce {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -45px) scale(1.1); }
+  66% { transform: translate(-25px, 30px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Subtle Grid Overlay */
+.reg-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(15, 76, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 76, 129, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+  z-index: 3;
+}
+
+/* SVG illustrations container */
+.reg-bg-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Simple animation for floating letters */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 .form-container {
   max-width: 800px;
   margin: 0 auto;
+  position: relative;
+  z-index: 10;
 }
 
 .section-header {
@@ -295,24 +534,37 @@ const resetForm = () => {
 .form-card {
   max-width: 580px;
   margin: 0 auto;
-  background: white;
-  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 24px;
   padding: 48px 40px;
-  box-shadow: var(--shadow);
-  border-top: 4px solid var(--gold);
+  box-shadow: 0 20px 40px rgba(15, 76, 129, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  border-top: 4px solid var(--primary);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px rgba(15, 76, 129, 0.09);
 }
 
 /* الـ inputs */
 .form-group {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
+  text-align: right;
 }
 
 .form-label {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
-  color: var(--dark);
-  margin-bottom: 8px;
-  font-size: 1rem;
+  color: #0F4C81;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  letter-spacing: -0.2px;
 }
 
 .input-wrapper {
@@ -323,40 +575,61 @@ const resetForm = () => {
 
 .input-icon {
   position: absolute;
-  right: 16px;
-  font-size: 1.2rem;
-  color: var(--text-muted);
+  right: 18px;
+  font-size: 1.15rem;
+  color: #64748B;
   pointer-events: none;
+  z-index: 2;
 }
 
 .form-input, .form-select {
   width: 100%;
-  padding: 14px 48px 14px 16px; /* Added spacing to fit the right-positioned icon */
-  border: 2px solid #e5e7eb;
+  padding: 15px 48px 15px 16px;
+  border: 1.5px solid rgba(15, 76, 129, 0.15);
   border-radius: 12px;
   font-family: 'Tajawal', sans-serif;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--text-main);
   direction: rtl;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(255, 255, 255, 0.85);
   outline: none;
-  background: white;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.form-input::placeholder {
+  color: #94A3B8;
+  font-size: 0.92rem;
+}
+
+.form-input:hover, .form-select:hover {
+  border-color: rgba(30, 136, 229, 0.4);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201,148,42,0.15);
+  border-color: #1E88E5;
+  box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.12);
+  background: #ffffff;
+}
+
+.form-select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c81' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  background-size: 16px;
 }
 
 .input-help {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #64748B;
+  margin-top: 6px;
   display: block;
 }
 
 .required {
-  color: var(--error);
+  color: #EF4444;
   margin-right: 4px;
 }
 
@@ -364,16 +637,17 @@ const resetForm = () => {
 .submit-btn {
   width: 100%;
   padding: 16px;
-  background: linear-gradient(135deg, var(--dark), var(--dark-2));
+  background: linear-gradient(135deg, #0F4C81 0%, #1E88E5 100%);
   color: white;
   font-family: 'Tajawal', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 8px;
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,10 +655,13 @@ const resetForm = () => {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--gold-glow);
+  box-shadow: 0 12px 28px rgba(15, 76, 129, 0.3);
+  filter: brightness(1.05);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(-0.5px);
 }
 
 .submit-btn:disabled {
@@ -394,12 +671,12 @@ const resetForm = () => {
 
 /* Spinner */
 .spinner {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   border-top-color: white;
-  animation: spin 0.8s ease-in-out infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -412,124 +689,135 @@ const resetForm = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 20px;
+  padding: 10px 0;
 }
 
 .status-icon {
   font-size: 4rem;
+  animation: float-slow 4s ease-in-out infinite;
 }
 
 .status-icon-circle {
-  width: 80px;
-  height: 80px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .success-bg {
   background-color: rgba(16, 185, 129, 0.1);
-  border: 2px solid var(--success);
+  border: 2px solid #10B981;
 }
 
 .status-symbol {
-  font-size: 2.5rem;
-  color: var(--success);
+  font-size: 2.2rem;
+  color: #10B981;
   font-weight: bold;
 }
 
 .registered-card h3 {
-  color: var(--gold);
-  font-size: 1.6rem;
+  color: #0F4C81;
+  font-size: 1.5rem;
+  font-weight: 900;
 }
 
 .success-card h3 {
-  color: var(--success);
-  font-size: 1.6rem;
+  color: #10B981;
+  font-size: 1.5rem;
+  font-weight: 900;
 }
 
 .registered-student {
-  font-size: 1.15rem;
-  color: var(--text-main);
+  font-size: 1.1rem;
+  color: #334155;
+  line-height: 1.6;
 }
 
 .registered-details {
-  background-color: #f8fafc;
-  border: 1px dashed var(--gold);
-  padding: 16px;
-  border-radius: 8px;
+  background-color: rgba(15, 76, 129, 0.02);
+  border: 1px dashed rgba(15, 76, 129, 0.25);
+  padding: 18px;
+  border-radius: 14px;
   max-width: 450px;
   margin: 8px 0;
+  width: 100%;
 }
 
 .status-badge {
   display: inline-block;
-  background-color: rgba(16, 185, 129, 0.15);
-  color: var(--success);
-  padding: 4px 12px;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+  padding: 6px 14px;
   border-radius: 50px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 8px;
 }
 
 .details-note {
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  font-size: 0.92rem;
+  color: #64748B;
+  line-height: 1.5;
 }
 
 .summary-details {
-  background-color: #f8fafc;
-  padding: 16px;
-  border-radius: 8px;
+  background-color: rgba(16, 185, 129, 0.02);
+  padding: 20px;
+  border-radius: 14px;
   width: 100%;
-  max-width: 400px;
+  max-width: 450px;
   text-align: right;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-right: 4px solid var(--success);
+  border-right: 4px solid #10B981;
   margin-bottom: 16px;
+}
+
+.summary-details p {
+  font-size: 0.95rem;
+  color: #334155;
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--text-muted);
-  border: 1.5px solid #cbd5e1;
+  color: #0F4C81;
+  border: 1.5px solid rgba(15, 76, 129, 0.3);
   font-size: 0.95rem;
   font-weight: 700;
-  padding: 12px 24px;
+  padding: 12px 28px;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   margin-top: 12px;
 }
 
 .btn-secondary:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background-color: rgba(201, 148, 42, 0.05);
+  background-color: rgba(15, 76, 129, 0.05);
+  border-color: #0F4C81;
 }
 
 .btn-primary-reset {
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  color: var(--dark);
+  background: linear-gradient(135deg, #0F4C81 0%, #1E88E5 100%);
+  color: white;
   font-family: 'Tajawal', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 900;
+  font-size: 1rem;
+  font-weight: 700;
   border: none;
   border-radius: 12px;
   padding: 14px 32px;
   cursor: pointer;
-  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2);
+  transition: all 0.25s;
 }
 
 .btn-primary-reset:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--gold-glow);
+  box-shadow: 0 12px 28px rgba(15, 76, 129, 0.3);
 }
 
 /* Alert Boxes */
@@ -537,20 +825,20 @@ const resetForm = () => {
   display: flex;
   gap: 12px;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 12px;
   text-align: right;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .error-alert {
   background-color: rgba(239, 68, 68, 0.08);
-  border-right: 4px solid var(--error);
+  border-right: 4px solid #EF4444;
   color: #7f1d1d;
 }
 
 .warning-alert {
-  background-color: rgba(201, 148, 42, 0.08);
-  border-right: 4px solid var(--gold);
+  background-color: rgba(255, 213, 79, 0.08);
+  border-right: 4px solid #FFD54F;
   color: #78350f;
 }
 
@@ -559,7 +847,7 @@ const resetForm = () => {
 }
 
 .alert-content p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-top: 4px;
 }
 
@@ -570,6 +858,8 @@ const resetForm = () => {
   display: flex;
   justify-content: center;
   padding-top: 48px;
+  position: relative;
+  z-index: 10;
 }
 
 .signature-badge {
@@ -577,7 +867,6 @@ const resetForm = () => {
   align-items: center;
   gap: 10px;
   padding: 10px 22px;
-  /* Frosted glass dark navy */
   background: rgba(6, 18, 35, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);

@@ -4,7 +4,7 @@
     <div class="login-card">
       <div class="login-icon">🔐</div>
       <h2 class="login-title">لوحة التحكم</h2>
-      <p class="login-subtitle">مبادرة الأستاذ عبده مامون</p>
+      <p class="login-subtitle">لوحة تحكم — مستر محمد العوضي العشري</p>
 
       <input
         v-model="password"
@@ -40,8 +40,9 @@ function login() {
   loading.value = true
   
   setTimeout(() => {
-    if (password.value === 'mamoun2025@1234@!Asal') {
-      sessionStorage.setItem('mamoun_admin', 'true')
+    // TODO: change this password before going live
+    if (password.value === 'english2025@1234@!Asal') {
+      sessionStorage.setItem('english_lesson_admin', 'true')
       router.push('/dashboard')
     } else {
       error.value = true

@@ -9,8 +9,8 @@
           <div class="header-main">
             <span class="header-icon">📊</span>
             <div>
-              <h2 class="dashboard-title">لوحة التحكم وإحصائيات المسجلين</h2>
-              <p class="dashboard-subtitle">إدارة طلاب مبادرة الأستاذ عبده مامون للنقل المجاني</p>
+              <h2 class="dashboard-title">لوحة إدارة حجوزات دروس اللغة الإنجليزية</h2>
+              <p class="dashboard-subtitle">مستر محمد العوضي العشري — المرحلة الثانوية</p>
             </div>
           </div>
           <div class="header-actions">
@@ -22,26 +22,29 @@
 
         <!-- 1. Stats Cards -->
         <div v-if="registrations.length > 0" class="stats-grid">
+
+          <!-- Total -->
           <div class="stats-card total-card">
             <div class="stats-info">
-              <span class="stats-label">إجمالي الطلاب المسجلين</span>
+              <span class="stats-label">إجمالي عدد المسجلين</span>
               <span class="stats-value">{{ registrations.length }}</span>
             </div>
             <span class="stats-icon-bg">👥</span>
           </div>
 
-          <div 
-            v-for="(count, vName) in villageStats" 
-            :key="vName" 
-            class="stats-card village-card"
-            :class="'village-' + getVillageClass(vName)"
+          <!-- Per-grade breakdown -->
+          <div
+            v-for="item in gradeStats"
+            :key="item.grade"
+            class="stats-card grade-card"
           >
             <div class="stats-info">
-              <span class="stats-label">{{ vName }}</span>
-              <span class="stats-value">{{ count }}</span>
+              <span class="stats-label">{{ item.grade }}</span>
+              <span class="stats-value">{{ item.count }}</span>
             </div>
-            <span class="stats-icon-bg">📍</span>
+            <span class="stats-icon-bg">🎓</span>
           </div>
+
         </div>
 
         <div v-else-if="isLoading" class="stats-loading-placeholder">
@@ -64,7 +67,7 @@
             <!-- Village Filter -->
             <div class="filter-box">
               <select v-model="selectedVillage">
-                <option value="">كل القرى (تصفية)</option>
+                <option value="">كل البلدان (تصفية)</option>
                 <option value="أخطاب">أخطاب</option>
                 <option value="الإنشاصية">الإنشاصية</option>
                 <option value="دروة">دروة</option>
@@ -77,12 +80,26 @@
               </select>
             </div>
 
+            <!-- Grade Filter -->
+            <div class="filter-box">
+              <select v-model="selectedGrade">
+                <option value="">كل المراحل (تصفية)</option>
+                <option value="أولى ثانوي">أولى ثانوي</option>
+                <option value="تانية ثانوي عام">تانية ثانوي عام</option>
+                <option value="تانية ثانوي بكالوريا">تانية ثانوي بكالوريا</option>
+                <option value="تانية ثانوي أزهر">تانية ثانوي أزهر</option>
+                <option value="تالتة ثانوي عام">تالتة ثانوي عام</option>
+                <option value="تالتة ثانوي أزهر">تالتة ثانوي أزهر</option>
+              </select>
+            </div>
+
             <!-- Sort Field -->
             <div class="filter-box">
               <select v-model="sortField">
                 <option value="">ترتيب حسب...</option>
                 <option value="name">الاسم (أ → ي)</option>
-                <option value="village">القرية</option>
+                <option value="village">البلد</option>
+                <option value="grade">المرحلة الدراسية</option>
                 <option value="date">التاريخ (الأحدث)</option>
                 <option value="date_asc">التاريخ (الأقدم)</option>
               </select>
@@ -193,12 +210,13 @@
                   <th class="col-name">الاسم</th>
                   <th class="col-phone">رقم التليفون</th>
                   <th class="col-village">البلد</th>
+                  <th class="col-grade">المرحلة الدراسية</th>
                   <th class="col-date">التاريخ</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-if="isLoading">
-                  <td colspan="6" class="table-message">
+                  <td colspan="7" class="table-message">
                     <div class="loading-spinner-container">
                       <div class="table-spinner"></div>
                       <span>جاري تحميل بيانات الطلاب من Google Sheet...</span>
@@ -206,14 +224,14 @@
                   </td>
                 </tr>
 
-                <tr v-else-if="fetchError">
-                  <td colspan="6" class="table-message error-text">
+<tr v-else-if="fetchError">
+                  <td colspan="7" class="table-message error-text">
                     ❌ فشل تحميل البيانات. يرجى التحقق من رابط Google App Script والاتصال بالإنترنت.
                   </td>
                 </tr>
 
                 <tr v-else-if="filteredData.length === 0">
-                  <td colspan="6" class="table-message">
+                  <td colspan="7" class="table-message">
                     📭 لا توجد بيانات مطابقة لخيارات البحث والتصفية المحددة.
                   </td>
                 </tr>
@@ -242,6 +260,7 @@
                       {{ row.village }}
                     </span>
                   </td>
+                  <td class="col-grade">{{ row.grade || '—' }}</td>
                   <td class="col-date" :title="row.date">{{ formatDate(row.date) }}</td>
                 </tr>
               </tbody>
@@ -262,7 +281,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyT6D214e2G5P4y6T-s8vQNvnTnTBHSOE3vOBEwgXoRZ6IpJNK_ucRX6zNhlWo-5-JZGw/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG5yDAQfJqQFk57lAnhqFnwelUDfZv9F-4iM8U_w6u2qM3CgpQ-oFQ0sMdBUdcB9dKNw/exec'
 const registrations = ref([])
 const isLoading = ref(false)
 const isDeleting = ref(false)
@@ -271,6 +290,7 @@ const fetchError = ref(false)
 // Filters & Selections
 const searchQuery = ref('')
 const selectedVillage = ref('')
+const selectedGrade = ref('')
 const selectedRows = ref([])
 const sortField = ref('')
 
@@ -278,7 +298,7 @@ const sortField = ref('')
 const duplicatesPanelOpen = ref(false)
 
 onMounted(() => {
-  if (sessionStorage.getItem('mamoun_admin') !== 'true') {
+  if (sessionStorage.getItem('english_lesson_admin') !== 'true') {
     router.push('/admin')
     return
   }
@@ -287,7 +307,7 @@ onMounted(() => {
 
 const logout = () => {
   if (confirm('هل أنت متأكد من رغبتك في تسجيل الخروج؟')) {
-    sessionStorage.removeItem('mamoun_admin')
+    sessionStorage.removeItem('english_lesson_admin')
     router.push('/admin')
   }
 }
@@ -310,7 +330,8 @@ const loadData = async () => {
         name: row[0] || '',
         phone: String(row[1] ?? ''),
         village: row[2] || '',
-        date: row[3] || ''
+        grade: row[3] || '',
+        date: row[4] || ''
       }))
     } else {
       registrations.value = []
@@ -324,12 +345,22 @@ const loadData = async () => {
 }
 
 // ─── Stats ───────────────────────────────────────────────────
-const villageStats = computed(() => {
-  const stats = {}
+const GRADE_OPTIONS = [
+  'أولى ثانوي',
+  'تانية ثانوي عام',
+  'تانية ثانوي بكالوريا',
+  'تانية ثانوي أزهر',
+  'تالتة ثانوي عام',
+  'تالتة ثانوي أزهر'
+]
+
+const gradeStats = computed(() => {
+  const counts = {}
   registrations.value.forEach(r => {
-    if (r.village) stats[r.village] = (stats[r.village] || 0) + 1
+    if (r.grade) counts[r.grade] = (counts[r.grade] || 0) + 1
   })
-  return stats
+  // Return in fixed display order; include all grades even if count is 0
+  return GRADE_OPTIONS.map(grade => ({ grade, count: counts[grade] || 0 }))
 })
 
 // ─── Filter + Sort ───────────────────────────────────────────
@@ -338,6 +369,10 @@ const filteredData = computed(() => {
 
   if (selectedVillage.value) {
     result = result.filter(r => r.village === selectedVillage.value)
+  }
+
+  if (selectedGrade.value) {
+    result = result.filter(r => r.grade === selectedGrade.value)
   }
 
   if (searchQuery.value) {
@@ -353,6 +388,8 @@ const filteredData = computed(() => {
     result.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ar'))
   } else if (sortField.value === 'village') {
     result.sort((a, b) => (a.village || '').localeCompare(b.village || '', 'ar'))
+  } else if (sortField.value === 'grade') {
+    result.sort((a, b) => (a.grade || '').localeCompare(b.grade || '', 'ar'))
   } else if (sortField.value === 'date') {
     result.sort((a, b) => new Date(b.date) - new Date(a.date))
   } else if (sortField.value === 'date_asc') {
@@ -463,7 +500,8 @@ const downloadExcel = () => {
       'م': index + 1,
       'الاسم الكامل': r.name,
       'رقم التليفون': r.phone,
-      'القرية / البلد': r.village,
+      'البلد': r.village,
+      'المرحلة الدراسية': r.grade,
       'تاريخ التسجيل': r.date
     }))
 
@@ -472,8 +510,8 @@ const downloadExcel = () => {
     XLSX.utils.book_append_sheet(wb, ws, 'قائمة المسجلين')
 
     const dateStr = new Date().toLocaleDateString('ar-EG').replace(/\//g, '-')
-    const villageSuffix = selectedVillage.value ? `_${selectedVillage.value}` : '_الكل'
-    XLSX.writeFile(wb, `مبادرة_مامون${villageSuffix}_${dateStr}.xlsx`)
+    const villageSuffix = selectedVillage.value ? `_${selectedVillage.value}` : (selectedGrade.value ? `_${selectedGrade.value}` : '_الكل')
+    XLSX.writeFile(wb, `حجوزات_انجليزي${villageSuffix}_${dateStr}.xlsx`)
   } catch (err) {
     console.error(err)
     alert('حدث خطأ أثناء التصدير')
@@ -608,14 +646,7 @@ const getVillageClass = (villageName) => {
 }
 
 .total-card { border-right-color: var(--gold); }
-.village-akhtab { border-right-color: #3b82f6; }
-.village-inchas { border-right-color: #10b981; }
-.village-darwa { border-right-color: #f59e0b; }
-.village-mit-hussien { border-right-color: #8b5cf6; }
-.village-mit-masoud { border-right-color: #ec4899; }
-.village-mit-moanad { border-right-color: #06b6d4; }
-.village-jalmoah { border-right-color: #14b8a6; }
-.village-mit-fadala { border-right-color: #f43f5e; }
+.grade-card  { border-right-color: #6366f1; }
 
 .stats-loading-placeholder {
   background: #ffffff;
@@ -943,7 +974,8 @@ const getVillageClass = (villageName) => {
 }
 
 .phone-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
-.col-village { width: 160px; }
+.col-village { width: 150px; }
+.col-grade { width: 170px; font-size: 0.9rem; color: var(--text-muted); }
 
 .table-village-badge {
   display: inline-block;
