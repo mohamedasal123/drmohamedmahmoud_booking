@@ -17,49 +17,51 @@
         width="100%"
         height="100%"
       >
-        <!-- Union Jack Geometric pattern lines -->
-        <g opacity="0.05" stroke="#0F4C81" stroke-width="1.5" fill="none">
+        <!-- Concentric Islamic 8-pointed star in the background -->
+        <g opacity="0.04" stroke="#0F4C81" stroke-width="1.5" fill="none">
+          <!-- Star 1 -->
+          <rect x="520" y="250" width="400" height="400" transform="rotate(0 720 450)" />
+          <rect x="520" y="250" width="400" height="400" transform="rotate(45 720 450)" />
+          <!-- Star 2 (nested) -->
+          <rect x="570" y="300" width="300" height="300" transform="rotate(22.5 720 450)" />
+          <rect x="570" y="300" width="300" height="300" transform="rotate(67.5 720 450)" />
+          <!-- Diagonal lines connecting corners -->
           <line x1="0" y1="0" x2="1440" y2="900" stroke-dasharray="10 10" />
           <line x1="1440" y1="0" x2="0" y2="900" stroke-dasharray="10 10" />
           <line x1="720" y1="0" x2="720" y2="900" stroke-dasharray="5 5" />
           <line x1="0" y1="450" x2="1440" y2="450" stroke-dasharray="5 5" />
         </g>
 
-        <!-- Big Ben Silhouette (Subtle, opacity 5%-10%) -->
-        <g opacity="0.06" fill="#0F4C81">
-          <path d="M1200,380 h22 v10 h-22 z M1195,390 h32 v210 h-32 z M1198,330 l13,-45 l13,45 z M1190,390 h42 v10 h-42 z M1194,330 h34 v45 h-34 z M1198,590 h26 v290 h-26 z" />
-          <circle cx="1211" cy="352" r="9" fill="none" stroke="#FFD54F" stroke-width="1.5" />
+        <!-- Traditional Arabic Islamic Archway (Right Side, Subtle) -->
+        <g opacity="0.06" fill="#0F4C81" transform="translate(1200, 380) scale(1.1)">
+          <!-- Main Arch outline -->
+          <path d="M0,200 h160 v-100 q-80,-80 -160,0 z" />
+          <path d="M20,200 v-85 q60,-60 120,0 v85" fill="none" stroke="#FAF6F0" stroke-width="3" />
         </g>
 
-        <!-- Tower Bridge Silhouette (Subtle, bottom center/left, opacity 5%-10%) -->
-        <g opacity="0.05" fill="#0F4C81">
-          <!-- Left tower -->
-          <path d="M220,680 h26 v120 h-26 z M210,800 h46 v100 h-46 z M225,640 l8,-25 l8,25 z" />
-          <!-- Right tower -->
-          <path d="M120,680 h26 v120 h-26 z M110,800 h46 v100 h-46 z M125,640 l8,-25 l8,25 z" />
-          <!-- Suspension bridge lines -->
-          <path d="M110,820 Q170,850 230,820" fill="none" stroke="#0F4C81" stroke-width="3" />
-          <path d="M133,680 Q170,760 207,760" fill="none" stroke="#0F4C81" stroke-width="2" />
+        <!-- Traditional Book Stand (Left Side, Subtle) -->
+        <g opacity="0.05" stroke="#0F4C81" stroke-width="2" fill="none" transform="translate(120, 680) scale(1.1)">
+          <!-- X-shaped stand -->
+          <line x1="20" y1="80" x2="80" y2="20" />
+          <line x1="80" y1="80" x2="20" y2="20" />
+          <!-- Open Book on top -->
+          <path d="M15,25 Q50,5 85,25 L85,45 Q50,25 15,45 Z" fill="#ffffff" />
+          <path d="M85,25 Q120,5 155,25 L155,45 Q120,25 85,45 Z" fill="#ffffff" />
+          <line x1="85" y1="25" x2="85" y2="45" />
         </g>
 
-        <!-- ABC Letters, speech bubbles, books, cap, globe (subtle, opacity 5%-10%) -->
-        <!-- Floating letters -->
-        <text x="960" y="220" font-family="'Tajawal', sans-serif" font-weight="900" font-size="44" fill="#0F4C81" opacity="0.07" style="animation: float-slow 10s ease-in-out infinite;">A</text>
-        <text x="280" y="420" font-family="'Tajawal', sans-serif" font-weight="900" font-size="52" fill="#1E88E5" opacity="0.06" style="animation: float-slow 12s ease-in-out 2s infinite;">B</text>
-        <text x="820" y="720" font-family="'Tajawal', sans-serif" font-weight="900" font-size="48" fill="#FFD54F" opacity="0.08" style="animation: float-slow 14s ease-in-out 4s infinite;">C</text>
+        <!-- Floating Arabic Letters أ, ب, ج, ض with drifting motion styled inline -->
+        <text x="960" y="220" font-family="'Amiri', serif" font-weight="900" font-size="44" fill="#0F4C81" opacity="0.08" style="animation: float-slow 10s ease-in-out infinite;">أ</text>
+        <text x="280" y="420" font-family="'Amiri', serif" font-weight="900" font-size="52" fill="#1E88E5" opacity="0.07" style="animation: float-slow 12s ease-in-out 2s infinite;">ب</text>
+        <text x="820" y="720" font-family="'Amiri', serif" font-weight="900" font-size="48" fill="#FFD54F" opacity="0.09" style="animation: float-slow 14s ease-in-out 4s infinite;">ج</text>
+        <text x="400" y="600" font-family="'Amiri', serif" font-weight="900" font-size="50" fill="#0F4C81" opacity="0.08" style="animation: float-slow 11s ease-in-out 3s infinite;">ض</text>
 
         <!-- Speech bubble -->
         <g opacity="0.07" transform="translate(180, 120) scale(0.7)" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round">
           <path d="M20,20 h100 a10,10 0 0 1 10,10 v50 a10,10 0 0 1 -10,10 h-30 l-20,20 l-10,-20 h-50 a10,10 0 0 1 -10,-10 v-50 a10,10 0 0 1 10,-10 z" fill="#ffffff" />
-          <line x1="45" y1="45" x2="95" y2="45" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
-          <line x1="45" y1="60" x2="115" y2="60" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
-        </g>
-
-        <!-- Book icon -->
-        <g opacity="0.06" transform="translate(1080, 520) scale(0.8)" fill="none" stroke="#0F4C81" stroke-width="2">
-          <path d="M10,30 Q45,10 80,30 L80,95 Q45,75 10,95 Z" fill="#ffffff" />
-          <path d="M80,30 Q115,10 150,30 L150,95 Q115,75 80,95 Z" fill="#ffffff" />
-          <line x1="80" y1="30" x2="80" y2="95" />
+          <line x1="45" y1="45" x2="95" y2="45" stroke="#1E88E5" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="45" y1="58" x2="115" y2="58" stroke="#1E88E5" stroke-width="2.5" stroke-linecap="round" />
+          <text x="60" y="78" font-family="'Amiri', serif" font-size="18" fill="#0F4C81" font-weight="bold">اقرأ!</text>
         </g>
 
         <!-- Graduation cap -->
@@ -84,7 +86,7 @@
       <div class="section-header">
         <span class="section-icon">📋</span>
         <h2 class="section-title">نموذج حجز الدرس</h2>
-        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مكانك في دروس اللغة الإنجليزية مع مستر محمد العوضي العشري</p>
+        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مكانك في دروس اللغة العربية مع الدكتور محمد محمود</p>
       </div>
 
       <!-- Main Form / Status Card -->
@@ -112,7 +114,7 @@
             <span class="status-symbol">✓</span>
           </div>
           <h3>تم حجزك بنجاح!</h3>
-          <p>شكراً لك <strong>{{ name }}</strong>. تم حجز مكانك في درس اللغة الإنجليزية بنجاح وسنتواصل معك قريباً لتأكيد الموعد.</p>
+          <p>شكراً لك <strong>{{ name }}</strong>. تم حجز مكانك في درس اللغة العربية بنجاح وسنتواصل معك قريباً لتأكيد الموعد.</p>
           <div class="summary-details">
             <p><strong>الاسم:</strong> {{ name }}</p>
             <p><strong>البلد:</strong> {{ villageName(village) }}</p>
@@ -246,12 +248,15 @@
                 :disabled="isLoading"
               >
                 <option value="" disabled selected>اختر المرحلة الدراسية</option>
-                <option value="أولى ثانوي">أولى ثانوي</option>
-                <option value="تانية ثانوي عام">تانية ثانوي عام</option>
-                <option value="تانية ثانوي بكالوريا">تانية ثانوي بكالوريا</option>
-                <option value="تانية ثانوي أزهر">تانية ثانوي أزهر</option>
-                <option value="تالتة ثانوي عام">تالتة ثانوي عام</option>
-                <option value="تالتة ثانوي أزهر">تالتة ثانوي أزهر</option>
+                <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+                <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+                <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
               </select>
             </div>
           </div>
@@ -311,7 +316,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG5yDAQfJqQFk57lAnhqFnwelUDfZv9F-4iM8U_w6u2qM3CgpQ-oFQ0sMdBUdcB9dKNw/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwChNq4pv0xtH-0EgCEtsQqzbo2zy4sSQuHPi8ZIrat7GfzFV9eta7uFNfPVwY6F_HlHQ/exec'
 const name = ref('')
 const phone = ref('')
 const village = ref('')
@@ -427,7 +432,7 @@ const resetForm = () => {
 .reg-bg-base {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 1) 0%, rgba(240, 247, 255, 0.95) 40%, rgba(224, 242, 254, 0.85) 80%, rgba(243, 244, 246, 0.95) 100%);
+  background: radial-gradient(circle at 80% 20%, #FAF6F0 0%, #FAF6F0 40%, #F5EFEB 80%, #EDE4DB 100%);
   z-index: 1;
 }
 
@@ -451,7 +456,7 @@ const resetForm = () => {
 .glow-1 {
   width: 500px;
   height: 500px;
-  background: #64B5F6;
+  background: var(--primary-light);
   bottom: -10%;
   left: 5%;
 }
@@ -459,7 +464,7 @@ const resetForm = () => {
 .glow-2 {
   width: 600px;
   height: 600px;
-  background: #0F4C81;
+  background: var(--primary);
   top: -15%;
   right: 5%;
   animation-delay: 5s;
@@ -468,7 +473,7 @@ const resetForm = () => {
 .glow-3 {
   width: 400px;
   height: 400px;
-  background: #FFD54F;
+  background: var(--secondary-light);
   top: 40%;
   left: 40%;
   animation-delay: 10s;
@@ -486,8 +491,8 @@ const resetForm = () => {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(15, 76, 129, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 76, 129, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(11, 91, 58, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 91, 58, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   background-position: center center;
   z-index: 3;
@@ -539,8 +544,8 @@ const resetForm = () => {
   -webkit-backdrop-filter: blur(16px);
   border-radius: 24px;
   padding: 48px 40px;
-  box-shadow: 0 20px 40px rgba(15, 76, 129, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(15, 76, 129, 0.12);
+  box-shadow: 0 20px 40px rgba(11, 91, 58, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(11, 91, 58, 0.12);
   border-top: 4px solid var(--primary);
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -548,7 +553,7 @@ const resetForm = () => {
 
 .form-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 48px rgba(15, 76, 129, 0.09);
+  box-shadow: 0 24px 48px rgba(11, 91, 58, 0.09);
 }
 
 /* الـ inputs */
@@ -561,7 +566,7 @@ const resetForm = () => {
   display: inline-flex;
   align-items: center;
   font-weight: 700;
-  color: #0F4C81;
+  color: var(--primary);
   margin-bottom: 10px;
   font-size: 0.92rem;
   letter-spacing: -0.2px;
@@ -585,7 +590,7 @@ const resetForm = () => {
 .form-input, .form-select {
   width: 100%;
   padding: 15px 48px 15px 16px;
-  border: 1.5px solid rgba(15, 76, 129, 0.15);
+  border: 1.5px solid rgba(11, 91, 58, 0.15);
   border-radius: 12px;
   font-family: 'Tajawal', sans-serif;
   font-size: 0.98rem;
@@ -602,20 +607,20 @@ const resetForm = () => {
 }
 
 .form-input:hover, .form-select:hover {
-  border-color: rgba(30, 136, 229, 0.4);
+  border-color: rgba(11, 91, 58, 0.4);
   background: rgba(255, 255, 255, 0.95);
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: #1E88E5;
-  box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.12);
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 4px var(--primary-glow);
   background: #ffffff;
 }
 
 .form-select {
   appearance: none;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4c81' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5b3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 16px center;
   background-size: 16px;
@@ -637,7 +642,7 @@ const resetForm = () => {
 .submit-btn {
   width: 100%;
   padding: 16px;
-  background: linear-gradient(135deg, #0F4C81 0%, #1E88E5 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   color: white;
   font-family: 'Tajawal', sans-serif;
   font-size: 1.05rem;
@@ -645,7 +650,7 @@ const resetForm = () => {
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2);
+  box-shadow: 0 8px 20px rgba(11, 91, 58, 0.2);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   margin-top: 10px;
   display: flex;
@@ -656,7 +661,7 @@ const resetForm = () => {
 
 .submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(15, 76, 129, 0.3);
+  box-shadow: 0 12px 28px rgba(11, 91, 58, 0.3);
   filter: brightness(1.05);
 }
 
@@ -720,7 +725,7 @@ const resetForm = () => {
 }
 
 .registered-card h3 {
-  color: #0F4C81;
+  color: var(--primary);
   font-size: 1.5rem;
   font-weight: 900;
 }
@@ -738,8 +743,8 @@ const resetForm = () => {
 }
 
 .registered-details {
-  background-color: rgba(15, 76, 129, 0.02);
-  border: 1px dashed rgba(15, 76, 129, 0.25);
+  background-color: rgba(11, 91, 58, 0.02);
+  border: 1px dashed rgba(11, 91, 58, 0.25);
   padding: 18px;
   border-radius: 14px;
   max-width: 450px;

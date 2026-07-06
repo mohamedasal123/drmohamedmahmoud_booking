@@ -9,8 +9,8 @@
           <div class="header-main">
             <span class="header-icon">📊</span>
             <div>
-              <h2 class="dashboard-title">لوحة إدارة حجوزات دروس اللغة الإنجليزية</h2>
-              <p class="dashboard-subtitle">مستر محمد العوضي العشري — المرحلة الثانوية</p>
+              <h2 class="dashboard-title">لوحة إدارة حجوزات دروس اللغة العربية</h2>
+              <p class="dashboard-subtitle">الدكتور محمد محمود — مدرس لغة عربية</p>
             </div>
           </div>
           <div class="header-actions">
@@ -84,12 +84,15 @@
             <div class="filter-box">
               <select v-model="selectedGrade">
                 <option value="">كل المراحل (تصفية)</option>
-                <option value="أولى ثانوي">أولى ثانوي</option>
-                <option value="تانية ثانوي عام">تانية ثانوي عام</option>
-                <option value="تانية ثانوي بكالوريا">تانية ثانوي بكالوريا</option>
-                <option value="تانية ثانوي أزهر">تانية ثانوي أزهر</option>
-                <option value="تالتة ثانوي عام">تالتة ثانوي عام</option>
-                <option value="تالتة ثانوي أزهر">تالتة ثانوي أزهر</option>
+                <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+                <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+                <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
               </select>
             </div>
 
@@ -281,7 +284,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG5yDAQfJqQFk57lAnhqFnwelUDfZv9F-4iM8U_w6u2qM3CgpQ-oFQ0sMdBUdcB9dKNw/exec'
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwChNq4pv0xtH-0EgCEtsQqzbo2zy4sSQuHPi8ZIrat7GfzFV9eta7uFNfPVwY6F_HlHQ/exec'
 const registrations = ref([])
 const isLoading = ref(false)
 const isDeleting = ref(false)
@@ -298,7 +301,7 @@ const sortField = ref('')
 const duplicatesPanelOpen = ref(false)
 
 onMounted(() => {
-  if (sessionStorage.getItem('english_lesson_admin') !== 'true') {
+  if (sessionStorage.getItem('Arabic_lesson_admin') !== 'true') {
     router.push('/admin')
     return
   }
@@ -307,7 +310,7 @@ onMounted(() => {
 
 const logout = () => {
   if (confirm('هل أنت متأكد من رغبتك في تسجيل الخروج؟')) {
-    sessionStorage.removeItem('english_lesson_admin')
+    sessionStorage.removeItem('Arabic_lesson_admin')
     router.push('/admin')
   }
 }
@@ -346,12 +349,15 @@ const loadData = async () => {
 
 // ─── Stats ───────────────────────────────────────────────────
 const GRADE_OPTIONS = [
-  'أولى ثانوي',
-  'تانية ثانوي عام',
-  'تانية ثانوي بكالوريا',
-  'تانية ثانوي أزهر',
-  'تالتة ثانوي عام',
-  'تالتة ثانوي أزهر'
+  'الصف الرابع الابتدائي',
+  'الصف الخامس الابتدائي',
+  'الصف السادس الابتدائي',
+  'الصف الأول الإعدادي',
+  'الصف الثاني الإعدادي',
+  'الصف الثالث الإعدادي',
+  'الصف الأول الثانوي',
+  'الصف الثاني الثانوي',
+  'الصف الثالث الثانوي'
 ]
 
 const gradeStats = computed(() => {
@@ -511,7 +517,7 @@ const downloadExcel = () => {
 
     const dateStr = new Date().toLocaleDateString('ar-EG').replace(/\//g, '-')
     const villageSuffix = selectedVillage.value ? `_${selectedVillage.value}` : (selectedGrade.value ? `_${selectedGrade.value}` : '_الكل')
-    XLSX.writeFile(wb, `حجوزات_انجليزي${villageSuffix}_${dateStr}.xlsx`)
+    XLSX.writeFile(wb, `حجوزات_لغة_عربية${villageSuffix}_${dateStr}.xlsx`)
   } catch (err) {
     console.error(err)
     alert('حدث خطأ أثناء التصدير')

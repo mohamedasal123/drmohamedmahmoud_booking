@@ -3,8 +3,8 @@
     <div class="form-container">
       <div class="section-header">
         <span class="section-icon">📋</span>
-        <h2 class="section-title">نموذج التسجيل في المبادرة</h2>
-        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مقعدك في حافلات النقل المجاني</p>
+        <h2 class="section-title">نموذج حجز الدرس</h2>
+        <p class="section-subtitle">يرجى ملء البيانات التالية بدقة لحجز مكانك في دروس اللغة العربية مع الدكتور محمد محمود</p>
       </div>
 
       <!-- Closed Registration Card -->
@@ -13,9 +13,9 @@
           <div class="closed-icon">🔒</div>
           <h3>تم إغلاق باب التسجيل</h3>
           <p class="closed-message">
-            شكراً لاهتمامكم بالمبادرة. لقد تم إغلاق باب التسجيل في الوقت الحالي.
+            شكراً لاهتمامكم. لقد تم إغلاق باب حجز الدروس في الوقت الحالي.
             <br/>
-            سيتم الإعلان عن فتح التسجيل مجدداً في حال توفر أماكن إضافية.
+            سيتم الإعلان عن فتح الحجز مجدداً عند توفر أماكن إضافية.
           </p>
           <div class="closed-details">
   <span class="closed-badge">🚫 التسجيل مغلق</span>

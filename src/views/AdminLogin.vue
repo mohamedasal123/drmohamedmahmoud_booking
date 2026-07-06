@@ -4,7 +4,7 @@
     <div class="login-card">
       <div class="login-icon">🔐</div>
       <h2 class="login-title">لوحة التحكم</h2>
-      <p class="login-subtitle">لوحة تحكم — مستر محمد العوضي العشري</p>
+      <p class="login-subtitle">لوحة تحكم — الدكتور محمد محمود</p>
 
       <input
         v-model="password"
@@ -41,8 +41,8 @@ function login() {
   
   setTimeout(() => {
     // TODO: change this password before going live
-    if (password.value === 'english2025@1234@!Asal') {
-      sessionStorage.setItem('english_lesson_admin', 'true')
+    if (password.value === 'DRMohamedMahmoud12!@1234@!Asal') {
+      sessionStorage.setItem('Arabic_lesson_admin', 'true')
       router.push('/dashboard')
     } else {
       error.value = true

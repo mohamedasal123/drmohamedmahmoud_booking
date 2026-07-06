@@ -11,7 +11,7 @@ const routes = [
     component: Dashboard,
     beforeEnter: (to, from, next) => {
       // route guard protection
-      if (sessionStorage.getItem('english_lesson_admin') === 'true') {
+      if (sessionStorage.getItem('Arabic_lesson_admin') === 'true') {
         next()
       } else {
         next('/admin')

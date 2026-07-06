@@ -18,7 +18,8 @@
     <div class="bg-grid-overlay"></div>
 
     <!-- Elegant English/British Landmark & Icon Illustrations (5% - 15% opacity) -->
-    <div class="bg-english-decorations" aria-hidden="true">
+    <!-- Elegant Arabic Calligraphy, Literature & Icon Illustrations (5% - 15% opacity) -->
+    <div class="bg-arabic-decorations" aria-hidden="true">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1440 900"
@@ -26,82 +27,64 @@
         width="100%"
         height="100%"
       >
-        <!-- Union Jack Abstract Geometry shapes -->
-        <g opacity="0.06" stroke="#0F4C81" stroke-width="1.5" fill="none">
+        <!-- Concentric Islamic 8-pointed star in the background -->
+        <g opacity="0.04" stroke="#0F4C81" stroke-width="1.5" fill="none">
+          <!-- Star 1 -->
+          <rect x="520" y="250" width="400" height="400" transform="rotate(0 720 450)" />
+          <rect x="520" y="250" width="400" height="400" transform="rotate(45 720 450)" />
+          <!-- Star 2 (nested) -->
+          <rect x="570" y="300" width="300" height="300" transform="rotate(22.5 720 450)" />
+          <rect x="570" y="300" width="300" height="300" transform="rotate(67.5 720 450)" />
+          <!-- Diagonal lines connecting corners -->
           <line x1="0" y1="0" x2="1440" y2="900" stroke-dasharray="10 10" />
           <line x1="1440" y1="0" x2="0" y2="900" stroke-dasharray="10 10" />
           <line x1="720" y1="0" x2="720" y2="900" stroke-dasharray="5 5" />
           <line x1="0" y1="450" x2="1440" y2="450" stroke-dasharray="5 5" />
-          <!-- Abstract triangles mimicking flag corners -->
-          <polygon points="100,50 250,50 100,200" />
-          <polygon points="1340,50 1190,50 1340,200" />
-          <polygon points="100,850 250,850 100,700" />
-          <polygon points="1340,850 1190,850 1340,700" />
         </g>
 
-        <!-- London Skyline (Right Side, Subtle) -->
-        <g opacity="0.08" fill="#0F4C81">
-          <!-- Big Ben / Elizabeth Tower Silhouette -->
-          <path d="M1250,400 h24 v12 h-24 z M1244,412 h36 v200 h-36 z M1248,350 l16,-50 l16,50 z M1240,412 h44 v12 h-44 z M1244,350 h36 v50 h-36 z M1248,612 h28 v288 h-28 z" />
-          <!-- Clock face circle outline -->
-          <circle cx="1262" cy="375" r="10" fill="none" stroke="#FFD54F" stroke-width="1.5" />
-          <!-- London Eye / Ferris Wheel silhouette -->
-          <circle cx="1370" cy="550" r="60" fill="none" stroke="#0F4C81" stroke-width="3" />
-          <circle cx="1370" cy="550" r="10" fill="#0F4C81" />
-          <line x1="1370" y1="550" x2="1370" y2="610" stroke="#0F4C81" stroke-width="2" />
-          <line x1="1370" y1="550" x2="1320" y2="510" stroke="#0F4C81" stroke-width="2" />
-          <line x1="1370" y1="550" x2="1420" y2="510" stroke="#0F4C81" stroke-width="2" />
-          <line x1="1370" y1="550" x2="1320" y2="590" stroke="#0F4C81" stroke-width="2" />
-          <line x1="1370" y1="550" x2="1420" y2="590" stroke="#0F4C81" stroke-width="2" />
-          <!-- Gherkin / 30 St Mary Axe style building top -->
-          <path d="M1170,550 q20,-100 40,-100 q20,0 40,100 v350 h-80 z" />
-          <!-- City buildings silhouette line -->
-          <rect x="1100" y="680" width="60" height="220" />
-          <rect x="1150" y="720" width="40" height="180" />
+        <!-- Traditional Arabic Islamic Archway (Right Side, Subtle) -->
+        <g opacity="0.07" fill="#0F4C81" transform="translate(1100, 480) scale(1.3)">
+          <!-- Main Arch outline -->
+          <path d="M0,200 h160 v-100 q-80,-80 -160,0 z" />
+          <!-- Inner Arch details -->
+          <path d="M20,200 v-85 q60,-60 120,0 v85" fill="none" stroke="#FAF6F0" stroke-width="3" />
+          <path d="M40,200 v-70 q40,-40 80,0 v70" fill="none" stroke="#FAF6F0" stroke-width="2" />
         </g>
 
-        <!-- Tower Bridge Silhouette (Bottom Center/Right) -->
-        <g opacity="0.07" fill="#0F4C81">
-          <!-- Left tower -->
-          <path d="M960,650 h30 v150 h-30 z M950,800 h50 v100 h-50 z M965,600 l10,-30 l10,30 z M960,600 h30 v50 h-30 z" />
-          <!-- Right tower -->
-          <path d="M840,650 h30 v150 h-30 z M830,800 h50 v100 h-50 z M845,600 l10,-30 l10,30 z M840,600 h30 v50 h-30 z" />
-          <!-- Suspension bridge lines -->
-          <path d="M830,820 Q900,850 970,820" fill="none" stroke="#0F4C81" stroke-width="4" />
-          <path d="M855,650 Q900,750 945,750" fill="none" stroke="#0F4C81" stroke-width="2" />
-          <path d="M975,650 Q1020,750 1065,750" fill="none" stroke="#0F4C81" stroke-width="2" />
-          <line x1="800" y1="820" x2="1020" y2="820" stroke="#0F4C81" stroke-width="3" />
+        <!-- Traditional Book Stand (Left Side, Subtle) -->
+        <g opacity="0.08" stroke="#0F4C81" stroke-width="2" fill="none" transform="translate(100, 520) scale(1.3)">
+          <!-- X-shaped stand -->
+          <line x1="20" y1="80" x2="80" y2="20" />
+          <line x1="80" y1="80" x2="20" y2="20" />
+          <!-- Open Book on top -->
+          <path d="M15,25 Q50,5 85,25 L85,45 Q50,25 15,45 Z" fill="#ffffff" />
+          <path d="M85,25 Q120,5 155,25 L155,45 Q120,25 85,45 Z" fill="#ffffff" />
+          <line x1="85" y1="25" x2="85" y2="45" />
         </g>
 
-        <!-- Small UK Map Outline (Left Side, Subtle) -->
-        <g opacity="0.05" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round">
-          <path d="M120,200 L130,220 L125,240 L135,260 L130,285 L145,300 L150,290 L165,310 L160,330 L175,350 L185,340 L195,360 L210,350 L205,370 L190,380 L185,400 L200,420 L215,410 L220,430 L210,450 L195,445 L180,460 L185,475 L170,480 L165,500 L145,510 L130,490 L125,505 L110,500 L95,515 L80,510 L75,490 L90,480 L95,460 L85,450 L100,430 L95,410 L105,400 L95,385 L105,370 L110,340 L100,325 L105,310 L100,290 L110,270 L105,250 L115,240 Z" />
-          <path d="M80,300 L75,320 L65,310 L60,330 L70,340 L65,360 L50,355 L55,370 L70,365 L75,380 L60,390 L55,410 L75,420 L80,400 L90,410 L85,380 L95,370 L90,350 L80,340 Z" />
+        <!-- Quill and Inkwell Silhouette (Left Middle) -->
+        <g opacity="0.08" fill="#0F4C81" transform="translate(150, 180) scale(1.3)">
+          <!-- Inkwell base -->
+          <path d="M10,40 h30 v25 a5,5 0 0,1 -5,5 h-20 a5,5 0 0,1 -5,-5 z" fill="#ffffff" stroke="#0F4C81" stroke-width="2" />
+          <path d="M16,40 v-6 h18 v6 z" fill="#ffffff" stroke="#0F4C81" stroke-width="2" />
+          <!-- Ink level -->
+          <line x1="14" y1="55" x2="36" y2="55" stroke="#0F4C81" stroke-width="1.5" />
+          <!-- Feather Pen / Quill -->
+          <path d="M25,34 Q35,15 65,0 Q45,20 30,30 Z" fill="#ffffff" stroke="#0F4C81" stroke-width="2" />
+          <line x1="25" y1="34" x2="65" y2="0" stroke="#0F4C81" stroke-width="1" />
         </g>
 
-        <!-- Speech Bubbles, Books, Graduation Cap, Dictionary, Globe, Notebook, Pencil, Microphone, Headphones Icons (Opacity 8% - 12%) -->
-        
-        <!-- Speech Bubble (Top Left) -->
-        <g opacity="0.10" transform="translate(180, 80) scale(0.8)" fill="none" stroke="#0F4C81" stroke-width="2.5" stroke-linejoin="round">
+        <!-- Speech Bubble with "اقرأ" (Top Right-ish) -->
+        <g opacity="0.09" transform="translate(850, 100) scale(0.9)" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round">
           <path d="M20,20 h100 a10,10 0 0 1 10,10 v50 a10,10 0 0 1 -10,10 h-30 l-20,20 l-10,-20 h-50 a10,10 0 0 1 -10,-10 v-50 a10,10 0 0 1 10,-10 z" fill="#ffffff" />
-          <line x1="45" y1="45" x2="95" y2="45" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
-          <line x1="45" y1="60" x2="115" y2="60" stroke="#1E88E5" stroke-width="3" stroke-linecap="round" />
+          <line x1="45" y1="45" x2="95" y2="45" stroke="#1E88E5" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="45" y1="58" x2="115" y2="58" stroke="#1E88E5" stroke-width="2.5" stroke-linecap="round" />
           <!-- Letter inside speech bubble -->
-          <text x="65" y="80" font-family="'Tajawal', sans-serif" font-size="12" fill="#0F4C81" font-weight="bold">Hello!</text>
+          <text x="60" y="80" font-family="'Amiri', serif" font-size="18" fill="#0F4C81" font-weight="bold">اقرأ!</text>
         </g>
 
-        <!-- Books Stack (Left Middle) -->
-        <g opacity="0.09" transform="translate(80, 580) scale(0.9)" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round">
-          <rect x="20" y="40" width="90" height="22" rx="3" fill="#ffffff" />
-          <rect x="15" y="62" width="100" height="24" rx="3" fill="#ffffff" />
-          <rect x="25" y="18" width="80" height="22" rx="3" fill="#ffffff" />
-          <line x1="30" y1="28" x2="85" y2="28" stroke="#FFD54F" stroke-width="3" />
-          <line x1="25" y1="50" x2="90" y2="50" stroke="#0F4C81" stroke-width="3" />
-          <line x1="20" y1="74" x2="100" y2="74" stroke="#1E88E5" stroke-width="3" />
-        </g>
-
-        <!-- Graduation Cap (Top Right-ish) -->
-        <g opacity="0.11" transform="translate(850, 100) scale(0.95)" fill="none" stroke="#0F4C81" stroke-width="2">
+        <!-- Graduation Cap (Left Side, floating) -->
+        <g opacity="0.10" transform="translate(80, 360) scale(0.95)" fill="none" stroke="#0F4C81" stroke-width="2">
           <polygon points="100,30 160,50 100,70 40,50" fill="#ffffff" />
           <path d="M60,60 v25 c0,15 80,15 80,0 v-25" fill="#ffffff" />
           <!-- Tassel -->
@@ -109,8 +92,8 @@
           <circle cx="145" cy="90" r="4" fill="#FFD54F" stroke="none" />
         </g>
 
-        <!-- Globe (Bottom Left) -->
-        <g opacity="0.08" transform="translate(320, 780) scale(0.8)" fill="none" stroke="#0F4C81" stroke-width="2">
+        <!-- Globe (Bottom Right) -->
+        <g opacity="0.08" transform="translate(850, 720) scale(0.8)" fill="none" stroke="#0F4C81" stroke-width="2">
           <circle cx="50" cy="50" r="35" fill="#ffffff" />
           <path d="M20,50 Q50,70 80,50" />
           <path d="M20,50 Q50,30 80,50" />
@@ -140,23 +123,11 @@
           </g>
         </g>
 
-        <!-- Headphones & Microphone (Left Side, floating) -->
-        <g opacity="0.09" transform="translate(60, 240) scale(0.9)" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linecap="round">
-          <!-- Headphones -->
-          <path d="M30,50 A30,30 0 0,1 90,50" stroke-width="3" />
-          <rect x="24" y="45" width="10" height="20" rx="3" fill="#ffffff" />
-          <rect x="86" y="45" width="10" height="20" rx="3" fill="#ffffff" />
-          <!-- Microphone -->
-          <rect x="53" y="55" width="14" height="28" rx="7" fill="#ffffff" />
-          <path d="M48,65 v10 a12,12 0 0,0 24,0 v-10" />
-          <line x1="60" y1="87" x2="60" y2="95" stroke-width="3" />
-          <line x1="50" y1="95" x2="70" y2="95" stroke-width="2" />
-        </g>
-
-        <!-- Floating English Letters A, B, C with drifting motion styled inline -->
-        <text x="320" y="240" font-family="'Tajawal', sans-serif" font-weight="900" font-size="44" fill="#0F4C81" opacity="0.10" style="animation: float-slow 8s ease-in-out infinite;">A</text>
-        <text x="80" y="450" font-family="'Tajawal', sans-serif" font-weight="900" font-size="52" fill="#1E88E5" opacity="0.08" style="animation: float-slow 10s ease-in-out 1.5s infinite;">B</text>
-        <text x="960" y="340" font-family="'Tajawal', sans-serif" font-weight="900" font-size="48" fill="#FFD54F" opacity="0.12" style="animation: float-slow 12s ease-in-out 3s infinite;">C</text>
+        <!-- Floating Arabic Letters أ, ب, ج, ض with drifting motion styled inline -->
+        <text x="320" y="240" font-family="'Amiri', serif" font-weight="900" font-size="54" fill="#0F4C81" opacity="0.12" style="animation: float-slow 8s ease-in-out infinite;">أ</text>
+        <text x="80" y="450" font-family="'Amiri', serif" font-weight="900" font-size="62" fill="#1E88E5" opacity="0.10" style="animation: float-slow 10s ease-in-out 1.5s infinite;">ب</text>
+        <text x="960" y="340" font-family="'Amiri', serif" font-weight="900" font-size="58" fill="#FFD54F" opacity="0.15" style="animation: float-slow 12s ease-in-out 3s infinite;">ج</text>
+        <text x="500" y="700" font-family="'Amiri', serif" font-weight="900" font-size="64" fill="#0F4C81" opacity="0.12" style="animation: float-slow 9s ease-in-out 2s infinite;">ض</text>
       </svg>
     </div>
 
@@ -173,15 +144,15 @@
         </div>
 
         <h1 class="hero-title-premium">
-          <span class="title-top">لتفوق أبنائك في اللغة الإنجليزية</span>
-          <span class="title-main">احجز الآن مع الأستاذ</span>
+          <span class="title-top">لتفوق أبنائك في اللغة العربية</span>
+          <span class="title-main">احجز الآن مع </span>
           <span class="t-name-premium" ref="nameRef"></span>
-          <span class="title-sub">لمادة اللغة الإنجليزية — المرحلة الثانوية</span>
-          <span class="title-highlight">شرح مبسط ونتائج مضمونة</span>
+          <span class="title-sub">لمادة اللغة العربية — كافة المراحل التعليمية</span>
+          <span class="title-highlight">شرح مبسط وتفوق مضمون</span>
         </h1>
 
         <p class="hero-description-premium">
-          مستقبل أبنائك يبدأ بتمكينهم من المهارات اللغوية والدرجات النهائية. نقدم لك تجربة تعليمية متميزة تعتمد على الفهم والتطبيق التفاعلي لطلاب الثانوية العامة.
+          مستقبل أبنائك يبدأ بتمكينهم من مهارات لغتنا الجميلة. نقدم تجربة تعليمية فريدة ترتكز على تبسيط النحو، وتذوق البلاغة، وفهم الأدب لضمان التفوق والحصول على أعلى الدرجات.
         </p>
 
         <!-- Premium CTA Buttons -->
@@ -198,21 +169,20 @@
         </div>
 
         <!-- Trust stats row -->
-        <!-- TODO: update with real numbers -->
         <div class="stats-row-premium">
           <div class="stat-item">
-            <span class="stat-num-val">+10</span>
+            <span class="stat-num-val">+15</span>
             <span class="stat-lbl-val">سنوات خبرة</span>
           </div>
           <div class="stat-sep"></div>
           <div class="stat-item">
-            <span class="stat-num-val">+500</span>
+            <span class="stat-num-val">+1000</span>
             <span class="stat-lbl-val">طالب وطالبة</span>
           </div>
           <div class="stat-sep"></div>
           <div class="stat-item">
-            <span class="stat-num-val">95%</span>
-            <span class="stat-lbl-val">نسبة النجاح</span>
+            <span class="stat-num-val">99%</span>
+            <span class="stat-lbl-val">نسبة التفوق</span>
           </div>
         </div>
 
@@ -231,7 +201,7 @@
           <div class="image-frame-premium">
             <img
               src="../assets/hero-person.png"
-              alt="الأستاذ محمد العوضي العشري"
+              alt="الدكتور محمد محمود"
               class="hero-img-premium"
             />
             <div class="img-gradient-overlay"></div>
@@ -243,35 +213,35 @@
           <div class="floating-card card-students">
             <div class="card-icon">👥</div>
             <div class="card-content">
-              <span class="card-title">1000+ Students</span>
+              <span class="card-title">١٠٠٠+ طالب</span>
               <span class="card-subtitle">تأسيس وتفوق طلابي</span>
             </div>
           </div>
 
-          <!-- Card 2: 95% Success Rate -->
+          <!-- Card 2: 99% Success Rate -->
           <div class="floating-card card-success">
             <div class="card-icon">⭐</div>
             <div class="card-content">
-              <span class="card-title">95% Success Rate</span>
-              <span class="card-subtitle">أعلى نسب نجاح بالثانوية</span>
+              <span class="card-title">٩٩٪ نسبة التفوق</span>
+              <span class="card-subtitle">أعلى نسب تفوق دراسي</span>
             </div>
           </div>
 
-          <!-- Card 3: Live Practice / Speaking -->
+          <!-- Card 3: Classical Arabic literature / Rhetoric -->
           <div class="floating-card card-practice">
-            <div class="card-icon">🎙️</div>
+            <div class="card-icon">✒️</div>
             <div class="card-content">
-              <span class="card-title">Speaking Practice</span>
-              <span class="card-subtitle">تأهيل المحادثة والنطق</span>
+              <span class="card-title">بلاغة وأدب</span>
+              <span class="card-subtitle">تذوق وتعبير لغوي فصيح</span>
             </div>
           </div>
 
-          <!-- Card 4: Grammar & Vocab -->
+          <!-- Card 4: Grammar & Syntax -->
           <div class="floating-card card-grammar">
-            <div class="card-icon">📚</div>
+            <div class="card-icon">📖</div>
             <div class="card-content">
-              <span class="card-title">Grammar & Vocab</span>
-              <span class="card-subtitle">تطبيقات شاملة وشرح مبسط</span>
+              <span class="card-title">نحو وصرف</span>
+              <span class="card-subtitle">شرح ميسر وتطبيقات عملية</span>
             </div>
           </div>
 
@@ -322,7 +292,7 @@ function scrollToForm() {
 function startTypewriter() {
   const el = nameRef.value
   if (!el) return
-  const text = 'محمد العوضي العشري'
+  const text = 'الدكتور محمد محمود'
   el.textContent = ''
   el.style.visibility = 'visible'
   let i = 0
@@ -408,8 +378,8 @@ onMounted(() => {
 .bg-base-gradient {
   position: absolute;
   inset: 0;
-  /* Light blue premium gradient mixed with white gradients */
-  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 1) 0%, rgba(240, 247, 255, 0.95) 40%, rgba(224, 242, 254, 0.8) 80%, rgba(243, 244, 246, 0.95) 100%);
+  /* Light beige/cream premium gradient */
+  background: radial-gradient(circle at 80% 20%, #FAF6F0 0%, #FAF6F0 40%, #F5EFEB 80%, #EDE4DB 100%);
   z-index: 1;
 }
 
@@ -434,7 +404,7 @@ onMounted(() => {
 .blob-1 {
   width: 500px;
   height: 500px;
-  background: #64B5F6;
+  background: var(--primary-light);
   top: -10%;
   left: 5%;
 }
@@ -442,7 +412,7 @@ onMounted(() => {
 .blob-2 {
   width: 600px;
   height: 600px;
-  background: #0F4C81;
+  background: var(--primary);
   bottom: -15%;
   right: 5%;
   animation-delay: 5s;
@@ -451,7 +421,7 @@ onMounted(() => {
 .blob-3 {
   width: 400px;
   height: 400px;
-  background: #FFD54F;
+  background: var(--secondary-light);
   top: 40%;
   left: 40%;
   animation-delay: 10s;
@@ -476,15 +446,15 @@ onMounted(() => {
   inset: 0;
   z-index: 4;
   background-image: 
-    linear-gradient(rgba(15, 76, 129, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 76, 129, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(11, 91, 58, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 91, 58, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
   pointer-events: none;
 }
 
-/* Background English decorations & landmarks */
-.bg-english-decorations {
+/* Background Arabic decorations */
+.bg-arabic-decorations {
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -524,23 +494,23 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   padding: 8px 20px;
-  border: 1px solid rgba(15, 76, 129, 0.15);
+  border: 1px solid rgba(11, 91, 58, 0.15);
   border-radius: 50px;
-  color: #0F4C81;
+  color: var(--primary);
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 24px;
   background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(15, 76, 129, 0.04);
+  box-shadow: 0 4px 20px rgba(11, 91, 58, 0.04);
 }
 
 .badge-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #FFD54F;
-  box-shadow: 0 0 10px #FFD54F;
+  background: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary-light);
   animation: blink-dot 1.8s ease-in-out infinite;
 }
 
@@ -560,7 +530,7 @@ onMounted(() => {
 .title-top {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #1E88E5;
+  color: var(--primary-light);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -575,13 +545,13 @@ onMounted(() => {
   display: block;
   font-size: 3.8rem;
   font-weight: 900;
-  color: #0F4C81;
+  color: var(--primary);
   visibility: hidden;
-  border-left: 4px solid #FFD54F;
+  border-left: 4px solid var(--secondary);
   padding-left: 12px;
   min-height: 1.25em;
   line-height: 1.15;
-  text-shadow: 0 8px 30px rgba(15, 76, 129, 0.1);
+  text-shadow: 0 8px 30px rgba(11, 91, 58, 0.15);
   letter-spacing: -0.5px;
 }
 
@@ -594,7 +564,7 @@ onMounted(() => {
 .title-highlight {
   font-size: 1.35rem;
   font-weight: 700;
-  color: #1E88E5;
+  color: var(--primary-light);
   display: inline-block;
 }
 
@@ -621,7 +591,7 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   padding: 16px 40px;
-  background: linear-gradient(135deg, #0F4C81 0%, #1E88E5 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   color: #ffffff;
   font-family: 'Tajawal', sans-serif;
   font-size: 1.1rem;
@@ -631,13 +601,13 @@ onMounted(() => {
   cursor: pointer;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 8px 24px rgba(15, 76, 129, 0.25);
+  box-shadow: 0 8px 24px rgba(11, 91, 58, 0.25);
 }
 
 .cta-btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(15, 76, 129, 0.35);
-  background: linear-gradient(135deg, #1E88E5 0%, #0F4C81 100%);
+  box-shadow: 0 12px 30px rgba(11, 91, 58, 0.35);
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
 }
 
 .cta-arrow {
@@ -654,8 +624,8 @@ onMounted(() => {
   gap: 10px;
   padding: 15px 32px;
   background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(15, 76, 129, 0.15);
-  color: #0F4C81;
+  border: 1px solid rgba(11, 91, 58, 0.15);
+  color: var(--primary);
   font-family: 'Tajawal', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
@@ -666,8 +636,8 @@ onMounted(() => {
 }
 
 .cta-btn-secondary:hover {
-  background: rgba(15, 76, 129, 0.05);
-  border-color: #0F4C81;
+  background: rgba(11, 91, 58, 0.05);
+  border-color: var(--primary);
   transform: translateY(-2px);
 }
 
@@ -691,7 +661,7 @@ onMounted(() => {
 .stat-num-val {
   font-size: 1.8rem;
   font-weight: 900;
-  color: #0F4C81;
+  color: var(--primary);
   line-height: 1;
 }
 
@@ -704,7 +674,7 @@ onMounted(() => {
 .stat-sep {
   width: 1px;
   height: 40px;
-  background: rgba(15, 76, 129, 0.15);
+  background: rgba(11, 91, 58, 0.15);
 }
 
 /* ===== Right Column (Image with glassmorphic cards) ===== */
@@ -734,7 +704,7 @@ onMounted(() => {
   position: absolute;
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(30, 136, 229, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(11, 91, 58, 0.25) 0%, transparent 70%);
   filter: blur(20px);
   z-index: 1;
 }
@@ -742,7 +712,7 @@ onMounted(() => {
 .decorative-circle {
   position: absolute;
   border-radius: 50%;
-  border: 1.5px solid rgba(15, 76, 129, 0.1);
+  border: 1.5px solid rgba(11, 91, 58, 0.1);
   pointer-events: none;
   z-index: 2;
 }
@@ -778,7 +748,7 @@ onMounted(() => {
   border-radius: 24px;
   overflow: hidden;
   border: 4px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 20px 50px rgba(15, 76, 129, 0.15);
+  box-shadow: 0 20px 50px rgba(11, 91, 58, 0.15);
   z-index: 3;
 }
 
@@ -797,7 +767,7 @@ onMounted(() => {
 .img-gradient-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 60%, rgba(15, 76, 129, 0.5) 100%);
+  background: linear-gradient(to bottom, transparent 60%, rgba(11, 91, 58, 0.5) 100%);
   pointer-events: none;
 }
 
@@ -811,7 +781,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+  box-shadow: 0 10px 30px rgba(11, 91, 58, 0.08);
   backdrop-filter: blur(12px);
   z-index: 5;
   transition: all 0.3s ease;
@@ -819,13 +789,13 @@ onMounted(() => {
 
 .floating-card:hover {
   transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 15px 35px rgba(15, 76, 129, 0.15);
-  border-color: rgba(30, 136, 229, 0.3);
+  box-shadow: 0 15px 35px rgba(11, 91, 58, 0.15);
+  border-color: rgba(11, 91, 58, 0.3);
 }
 
 .card-icon {
   font-size: 1.5rem;
-  background: rgba(30, 136, 229, 0.1);
+  background: var(--primary-glow);
   width: 38px;
   height: 38px;
   display: flex;
@@ -844,7 +814,7 @@ onMounted(() => {
 .card-title {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #0F4C81;
+  color: var(--primary);
 }
 
 .card-subtitle {
@@ -901,7 +871,7 @@ onMounted(() => {
 .scroll-mouse {
   width: 28px;
   height: 46px;
-  border: 2px solid rgba(15, 76, 129, 0.3);
+  border: 2px solid rgba(11, 91, 58, 0.3);
   border-radius: 20px;
   display: flex;
   justify-content: center;
@@ -913,7 +883,7 @@ onMounted(() => {
 .scroll-wheel {
   width: 4px;
   height: 8px;
-  background: #0F4C81;
+  background: var(--primary);
   border-radius: 2px;
   animation: scroll-wheel-slide 2s ease-in-out infinite;
 }
